@@ -417,3 +417,24 @@ describe('Dialog — Content without Portal (short form)', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 });
+
+describe('Dialog focus on mount', () => {
+  it('leaves focus alone until it has been opened and closed', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <Dialog.Trigger>Open</Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Title>Title</Dialog.Title>
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Content>
+      </Dialog>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Open' });
+    expect(document.activeElement).not.toBe(trigger);
+
+    await user.click(trigger);
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+});
