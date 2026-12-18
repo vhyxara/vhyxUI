@@ -239,6 +239,11 @@
       "import": "./dist/sortable-list.js",
       "require": "./dist/sortable-list.cjs"
     },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "import": "./dist/calendar.js",
+      "require": "./dist/calendar.cjs"
+    },
     "./utils": {
       "types": "./dist/utils.d.ts",
       "import": "./dist/utils.js",

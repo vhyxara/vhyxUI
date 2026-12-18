@@ -1,0 +1,133 @@
+.calendar {
+  display: inline-block;
+  padding: var(--vhyx-space-3);
+  background-color: var(--vhyx-color-surface);
+  border: var(--vhyx-border-width) solid var(--vhyx-color-border);
+  border-radius: var(--vhyx-radius-lg);
+  font-family: var(--vhyx-font-sans);
+  color: var(--vhyx-color-text);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vhyx-space-2);
+  margin-bottom: var(--vhyx-space-2);
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--vhyx-text-sm);
+  font-weight: var(--vhyx-weight-semibold);
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vhyx-size-sm);
+  height: var(--vhyx-size-sm);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--vhyx-radius-md);
+  color: var(--vhyx-color-text-subtle);
+  cursor: pointer;
+  font-size: var(--vhyx-text-md);
+}
+
+.nav:hover:not(:disabled) {
+  background-color: var(--vhyx-color-bg-subtle);
+  color: var(--vhyx-color-text);
+}
+
+.nav:focus-visible,
+.day:focus-visible {
+  outline: none;
+  box-shadow: var(--vhyx-shadow-focus);
+}
+
+.nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.weekday {
+  width: var(--vhyx-size-sm);
+  height: var(--vhyx-size-sm);
+  padding: 0;
+  font-size: var(--vhyx-text-xs);
+  font-weight: var(--vhyx-weight-medium);
+  color: var(--vhyx-color-text-subtle);
+  text-align: center;
+}
+
+.cell {
+  padding: 1px 0;
+  text-align: center;
+}
+
+.day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vhyx-size-sm);
+  height: var(--vhyx-size-sm);
+  padding: 0;
+  background: transparent;
+  border: var(--vhyx-border-width) solid transparent;
+  border-radius: var(--vhyx-radius-md);
+  font: inherit;
+  font-size: var(--vhyx-text-sm);
+  color: var(--vhyx-color-text);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.day:hover:not([data-disabled]):not([data-selected]) {
+  background-color: var(--vhyx-color-bg-subtle);
+  border-color: var(--vhyx-color-border);
+}
+
+.day[data-today]:not([data-selected]) {
+  border-color: var(--vhyx-color-accent);
+  color: var(--vhyx-color-accent);
+  font-weight: var(--vhyx-weight-semibold);
+}
+
+.day[data-selected] {
+  background-color: var(--vhyx-color-accent);
+  border-color: var(--vhyx-color-accent);
+  color: var(--vhyx-color-text-on-accent);
+  font-weight: var(--vhyx-weight-semibold);
+}
+
+.day[data-disabled] {
+  color: var(--vhyx-color-text-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Range: a continuous tinted band, with the end days filled like a selected day. */
+.day[data-in-range] {
+  background-color: var(--vhyx-color-accent-subtle);
+  border-color: transparent;
+  border-radius: 0;
+}
+
+.day[data-range-start]:not([data-range-end]) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.day[data-range-end]:not([data-range-start]) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}

@@ -316,3 +316,4 @@ export { Table, type TableProps, type TableColumn, type TableCellProps } from '.
 export { BarChart, type BarChartProps, type BarChartDatum } from './components/BarChart';
 export { FileUpload, type FileUploadProps } from './components/FileUpload';
 export { SortableList, moveItem, type SortableListProps } from './components/SortableList';
+export { Calendar, type CalendarProps } from './components/Calendar';

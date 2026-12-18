@@ -83,6 +83,7 @@ export default defineConfig({
         'bar-chart': resolve(__dirname, 'src/components/BarChart/index.ts'),
         'file-upload': resolve(__dirname, 'src/components/FileUpload/index.ts'),
         'sortable-list': resolve(__dirname, 'src/components/SortableList/index.ts'),
+        calendar: resolve(__dirname, 'src/components/Calendar/index.ts'),
         utils:          resolve(__dirname, 'src/utils/index.ts'),
         'test-utils':   resolve(__dirname, 'src/test-utils/index.ts'),
       },
