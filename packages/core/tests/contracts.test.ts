@@ -232,3 +232,33 @@ describe('accordionContract and tableContract', () => {
     expect(typeof tableContract.fingerprint).toBe('string');
   });
 });
+
+describe('calendarContract and datePickerContract', () => {
+  it('both are low-safety, reversible choose-date inputs without an id', async () => {
+    const { calendarContract, datePickerContract } = await import('../src/contracts');
+    for (const contract of [calendarContract, datePickerContract]) {
+      expect(contract.type).toBe('input');
+      expect(contract.intent).toBe('choose-date');
+      expect(contract.safetyLevel).toBe('low');
+      expect(contract.reversible).toBe(true);
+      expect(contract.destructive).toBe(false);
+      expect(Object.isFrozen(contract)).toBe(true);
+      expect('id' in contract).toBe(false);
+      expect(typeof contract.fingerprint).toBe('string');
+    }
+    expect(calendarContract.fingerprint).not.toBe(datePickerContract.fingerprint);
+  });
+});
+
+describe('dateRangePickerContract', () => {
+  it('is a low-safety, reversible choose-date-range input without an id', async () => {
+    const { dateRangePickerContract, datePickerContract } = await import('../src/contracts');
+    expect(dateRangePickerContract.type).toBe('input');
+    expect(dateRangePickerContract.intent).toBe('choose-date-range');
+    expect(dateRangePickerContract.safetyLevel).toBe('low');
+    expect(dateRangePickerContract.reversible).toBe(true);
+    expect(Object.isFrozen(dateRangePickerContract)).toBe(true);
+    expect('id' in dateRangePickerContract).toBe(false);
+    expect(dateRangePickerContract.fingerprint).not.toBe(datePickerContract.fingerprint);
+  });
+});

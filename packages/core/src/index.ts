@@ -27,4 +27,7 @@ export {
   paginationContract,
   accordionContract,
   tableContract,
+  calendarContract,
+  datePickerContract,
+  dateRangePickerContract,
 } from './contracts';
