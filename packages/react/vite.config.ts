@@ -84,6 +84,8 @@ export default defineConfig({
         'file-upload': resolve(__dirname, 'src/components/FileUpload/index.ts'),
         'sortable-list': resolve(__dirname, 'src/components/SortableList/index.ts'),
         calendar: resolve(__dirname, 'src/components/Calendar/index.ts'),
+        'date-picker': resolve(__dirname, 'src/components/DatePicker/index.ts'),
+        'date-range-picker': resolve(__dirname, 'src/components/DateRangePicker/index.ts'),
         utils:          resolve(__dirname, 'src/utils/index.ts'),
         'test-utils':   resolve(__dirname, 'src/test-utils/index.ts'),
       },
