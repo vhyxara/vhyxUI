@@ -1,0 +1,102 @@
+.chart {
+  /* Room for the axis numbers on the left. */
+  padding-left: 2.5rem;
+  font-size: var(--vhyx-text-xs, 0.75rem);
+  color: var(--vhyx-color-text-muted);
+}
+
+.plot {
+  position: relative;
+  margin-top: var(--vhyx-space-3, 0.75rem);
+}
+
+.grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--vhyx-color-border);
+}
+
+.grid span {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* The whole column is the hover target, not only the bar. */
+.slot {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 1px;
+}
+
+.slot:hover,
+.slot:focus-visible {
+  background-color: var(--vhyx-color-bg-subtle);
+  outline: none;
+}
+
+.slot:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--vhyx-color-focus, var(--vhyx-color-accent));
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background-color: var(--vhyx-color-chart);
+}
+
+.tooltip {
+  position: absolute;
+  /* Inside the plot: a chart is often in a card that clips what sticks out. */
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--vhyx-space-2, 0.5rem);
+  white-space: nowrap;
+  pointer-events: none;
+  border: 1px solid var(--vhyx-color-border);
+  border-radius: var(--vhyx-radius-md, 0.5rem);
+  background-color: var(--vhyx-color-bg);
+  color: var(--vhyx-color-text-subtle);
+}
+
+.tooltip strong {
+  color: var(--vhyx-color-text);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--vhyx-space-1, 0.25rem);
+}
+
+.table {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: var(--vhyx-text-sm);
+  color: var(--vhyx-color-text-subtle);
+}

@@ -313,3 +313,6 @@ export {
 export { Skeleton, type SkeletonProps } from './components/Skeleton';
 export { Accordion, type AccordionProps, type AccordionItemProps, type AccordionItemData } from './components/Accordion';
 export { Table, type TableProps, type TableColumn, type TableCellProps } from './components/Table';
+export { BarChart, type BarChartProps, type BarChartDatum } from './components/BarChart';
+export { FileUpload, type FileUploadProps } from './components/FileUpload';
+export { SortableList, moveItem, type SortableListProps } from './components/SortableList';

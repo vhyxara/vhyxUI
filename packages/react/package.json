@@ -224,6 +224,21 @@
       "import": "./dist/table.js",
       "require": "./dist/table.cjs"
     },
+    "./bar-chart": {
+      "types": "./dist/bar-chart.d.ts",
+      "import": "./dist/bar-chart.js",
+      "require": "./dist/bar-chart.cjs"
+    },
+    "./file-upload": {
+      "types": "./dist/file-upload.d.ts",
+      "import": "./dist/file-upload.js",
+      "require": "./dist/file-upload.cjs"
+    },
+    "./sortable-list": {
+      "types": "./dist/sortable-list.d.ts",
+      "import": "./dist/sortable-list.js",
+      "require": "./dist/sortable-list.cjs"
+    },
     "./utils": {
       "types": "./dist/utils.d.ts",
       "import": "./dist/utils.js",
