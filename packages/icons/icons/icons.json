@@ -1,6 +1,13 @@
 {
   "$schema": "Icon metadata: category, search tags and artwork source. Every drawing is an original Vhyxara icon.",
   "icons": {
+    "instagram": {"category":"brands","tags":["brand","social"],"source":"vhyxara"},
+    "youtube": {"category":"brands","tags":["brand","social","video"],"source":"vhyxara"},
+    "tiktok": {"category":"brands","tags":["brand","social","video","music"],"source":"vhyxara"},
+    "x-twitter": {"category":"brands","tags":["brand","social","x","twitter"],"source":"vhyxara"},
+    "facebook": {"category":"brands","tags":["brand","social"],"source":"vhyxara"},
+    "linkedin": {"category":"brands","tags":["brand","social"],"source":"vhyxara"},
+    "github": {"category":"brands","tags":["brand","social","code","git"],"source":"vhyxara"},
     "accessibility": {
       "category": "people",
       "tags": [
