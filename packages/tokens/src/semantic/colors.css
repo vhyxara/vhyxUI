@@ -21,8 +21,8 @@
 
   /* Text */
   --vhyx-color-text:            var(--vhyx-primitive-slate-900);
-  --vhyx-color-text-subtle:     var(--vhyx-primitive-slate-500);
-  --vhyx-color-text-muted:      var(--vhyx-primitive-slate-400);
+  --vhyx-color-text-subtle:     var(--vhyx-primitive-slate-600);
+  --vhyx-color-text-muted:      var(--vhyx-primitive-slate-500);
   --vhyx-color-text-disabled:   var(--vhyx-primitive-slate-300);
   --vhyx-color-text-inverse:    var(--vhyx-primitive-slate-50);
   --vhyx-color-text-on-accent:  #ffffff;
@@ -30,6 +30,7 @@
   /* Accent */
   /* Orange 600 keeps white text above 4.5:1 */
   --vhyx-color-accent:          var(--vhyx-primitive-rose-600);
+  --vhyx-color-chart:           var(--vhyx-primitive-rose-600);
   --vhyx-color-accent-hover:    var(--vhyx-primitive-rose-700);
   --vhyx-color-accent-active:   var(--vhyx-primitive-rose-800);
   --vhyx-color-accent-subtle:   var(--vhyx-primitive-rose-50);
