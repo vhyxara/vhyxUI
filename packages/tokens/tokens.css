@@ -122,8 +122,8 @@
 
   /* Text */
   --vhyx-color-text:            var(--vhyx-primitive-slate-900);
-  --vhyx-color-text-subtle:     var(--vhyx-primitive-slate-500);
-  --vhyx-color-text-muted:      var(--vhyx-primitive-slate-400);
+  --vhyx-color-text-subtle:     var(--vhyx-primitive-slate-600);
+  --vhyx-color-text-muted:      var(--vhyx-primitive-slate-500);
   --vhyx-color-text-disabled:   var(--vhyx-primitive-slate-300);
   --vhyx-color-text-inverse:    var(--vhyx-primitive-slate-50);
   --vhyx-color-text-on-accent:  #ffffff;
@@ -131,6 +131,7 @@
   /* Accent */
   /* Orange 600 keeps white text above 4.5:1 */
   --vhyx-color-accent:          var(--vhyx-primitive-rose-600);
+  --vhyx-color-chart:           var(--vhyx-primitive-rose-600);
   --vhyx-color-accent-hover:    var(--vhyx-primitive-rose-700);
   --vhyx-color-accent-active:   var(--vhyx-primitive-rose-800);
   --vhyx-color-accent-subtle:   var(--vhyx-primitive-rose-50);
@@ -484,6 +485,7 @@
 
   /* Bright rose with dark text on top */
   --vhyx-color-accent:          var(--vhyx-primitive-rose-400);
+  --vhyx-color-chart:           var(--vhyx-primitive-rose-500);
   --vhyx-color-accent-hover:    var(--vhyx-primitive-rose-300);
   --vhyx-color-accent-active:   var(--vhyx-primitive-rose-500);
   --vhyx-color-accent-subtle:   var(--vhyx-primitive-rose-950);
@@ -494,6 +496,12 @@
   --vhyx-color-danger-subtle:   #2a0e10;
   --vhyx-color-warning-subtle:  #2a1d0b;
   --vhyx-color-info-subtle:     #0b1a2e;
+
+  /* Status text must be light here; the light theme's dark shades fail on these backgrounds. */
+  --vhyx-color-success-text:    #86efac;
+  --vhyx-color-danger-text:     #fca5a5;
+  --vhyx-color-warning-text:    #fcd34d;
+  --vhyx-color-info-text:       #93c5fd;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -522,6 +530,7 @@
   
     /* Bright rose with dark text on top */
     --vhyx-color-accent:          var(--vhyx-primitive-rose-400);
+    --vhyx-color-chart:           var(--vhyx-primitive-rose-500);
     --vhyx-color-accent-hover:    var(--vhyx-primitive-rose-300);
     --vhyx-color-accent-active:   var(--vhyx-primitive-rose-500);
     --vhyx-color-accent-subtle:   var(--vhyx-primitive-rose-950);
@@ -532,5 +541,11 @@
     --vhyx-color-danger-subtle:   #2a0e10;
     --vhyx-color-warning-subtle:  #2a1d0b;
     --vhyx-color-info-subtle:     #0b1a2e;
+  
+    /* Status text must be light here; the light theme's dark shades fail on these backgrounds. */
+    --vhyx-color-success-text:    #86efac;
+    --vhyx-color-danger-text:     #fca5a5;
+    --vhyx-color-warning-text:    #fcd34d;
+    --vhyx-color-info-text:       #93c5fd;
   }
 }
