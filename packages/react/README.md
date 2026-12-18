@@ -45,9 +45,9 @@ Components are tree-shakeable, and each one has its own entry point
 ## What's included
 
 - **Layout & type** — `Stack`, `HStack`, `VStack`, `Grid`, `Container`, `Center`, `Text`, `Heading`, `Kbd`, `VisuallyHidden`
-- **Forms** — `Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Form`, `Field`, `TextField`, `TextareaField`, `SelectField`
+- **Forms** — `Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Calendar`, `DatePicker`, `DateRangePicker`, `FileUpload`, `Form`, `Field`, `TextField`, `TextareaField`, `SelectField`
 - **Overlays** — `Dialog`, `Drawer`, `Popover`, `Tooltip`, `toast`
-- **Display** — `Card`, `Badge`, `Alert`, `Avatar`, `Table`, `Accordion`, `Tabs`, `Breadcrumb`, `Pagination`, `Progress`, `Spinner`, `Skeleton`, `Separator`
+- **Display** — `Card`, `Badge`, `Alert`, `Avatar`, `Table`, `BarChart`, `SortableList`, `Accordion`, `Tabs`, `Breadcrumb`, `Pagination`, `Progress`, `Spinner`, `Skeleton`, `Separator`
 - **Utilities** — `cx`, `VhyxUIProvider` (theme, toasts, skip link, agent contracts)
 
 Works with Next.js Server Components: components ship with `'use client'`.
