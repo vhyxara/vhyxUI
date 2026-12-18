@@ -21,10 +21,10 @@ export interface ComponentDef {
 }
 
 export const COMPONENT_GROUPS = [
-  { label: 'Inputs & Forms', ids: ['button', 'input', 'textarea', 'checkbox', 'radio', 'switch', 'select', 'form'] },
+  { label: 'Inputs & Forms', ids: ['button', 'input', 'textarea', 'checkbox', 'radio', 'switch', 'select', 'calendar', 'date-picker', 'date-range-picker', 'file-upload', 'form'] },
   { label: 'Feedback', ids: ['badge', 'progress', 'spinner', 'alert', 'toast'] },
   { label: 'Layout & Type', ids: ['stack', 'text'] },
-  { label: 'Display', ids: ['card', 'separator', 'avatar', 'accordion', 'table'] },
+  { label: 'Display', ids: ['card', 'separator', 'avatar', 'accordion', 'table', 'bar-chart', 'sortable-list'] },
   { label: 'Overlay', ids: ['dialog', 'drawer', 'tooltip', 'popover'] },
   { label: 'Navigation', ids: ['tabs', 'breadcrumb', 'pagination'] },
 ];
@@ -77,6 +77,75 @@ export const COMPONENT_DEFS: Record<string, ComponentDef> = {
     ],
     tokens: [{ name: '--vhyx-radius-lg', desc: 'Radius' }],
     contract: { type: 'navigation', intent: 'toggle-section', safetyLevel: 'low', contractVersion: '0.0.1' },
+  },
+  calendar: {
+    id: 'calendar', name: 'Calendar', group: 'Inputs', description: 'Month grid for choosing one day, with keyboard navigation and disabled days.',
+    defaultProps: { weekStartsOn: '0', weekdaysOnly: false, futureOnly: false },
+    controls: [
+      { key: 'weekStartsOn', label: 'weekStartsOn', type: 'select', options: ['0', '1', '6'] },
+      { key: 'weekdaysOnly', label: 'weekdays only', type: 'switch' },
+      { key: 'futureOnly', label: 'future only', type: 'switch' },
+    ],
+    tokens: [{ name: '--vhyx-color-accent', desc: 'Selected day' }, { name: '--vhyx-color-text-disabled', desc: 'Disabled days' }],
+    contract: { type: 'input', intent: 'choose-date', safetyLevel: 'low', contractVersion: '0.0.1' },
+  },
+  'date-picker': {
+    id: 'date-picker', name: 'DatePicker', group: 'Inputs', description: 'A field that opens a Calendar in a popover.',
+    defaultProps: { size: 'md', error: false, disabled: false, clearable: true, weekdaysOnly: false, futureOnly: false },
+    controls: [
+      { key: 'size', label: 'size', type: 'select', options: ['sm', 'md', 'lg'] },
+      { key: 'clearable', label: 'clearable', type: 'switch' },
+      { key: 'error', label: 'error', type: 'switch' },
+      { key: 'disabled', label: 'disabled', type: 'switch' },
+      { key: 'weekdaysOnly', label: 'weekdays only', type: 'switch' },
+      { key: 'futureOnly', label: 'future only', type: 'switch' },
+    ],
+    tokens: [{ name: '--vhyx-color-border-focus', desc: 'Open/focus border' }, { name: '--vhyx-color-accent', desc: 'Selected day' }],
+    contract: { type: 'input', intent: 'choose-date', safetyLevel: 'low', contractVersion: '0.0.1' },
+  },
+  'date-range-picker': {
+    id: 'date-range-picker', name: 'DateRangePicker', group: 'Inputs', description: 'Start and end fields with one calendar, previews and shortcuts.',
+    defaultProps: { size: 'md', error: false, disabled: false, clearable: true, presets: true, closeOnComplete: true, futureOnly: false },
+    controls: [
+      { key: 'size', label: 'size', type: 'select', options: ['sm', 'md', 'lg'] },
+      { key: 'presets', label: 'presets', type: 'switch' },
+      { key: 'closeOnComplete', label: 'close on complete', type: 'switch' },
+      { key: 'clearable', label: 'clearable', type: 'switch' },
+      { key: 'futureOnly', label: 'future only', type: 'switch' },
+      { key: 'error', label: 'error', type: 'switch' },
+      { key: 'disabled', label: 'disabled', type: 'switch' },
+    ],
+    tokens: [{ name: '--vhyx-color-accent', desc: 'Range ends' }, { name: '--vhyx-color-accent-subtle', desc: 'Days between' }],
+    contract: { type: 'input', intent: 'choose-date-range', safetyLevel: 'low', contractVersion: '0.0.1' },
+  },
+  'file-upload': {
+    id: 'file-upload', name: 'FileUpload', group: 'Inputs', description: 'Choose one file by button or drop; checks type and size.',
+    defaultProps: { accept: 'image/*', maxSizeKb: '100', loading: false, disabled: false },
+    controls: [
+      { key: 'accept', label: 'accept', type: 'select', options: ['image/*', '.pdf', 'image/png,.jpg'] },
+      { key: 'maxSizeKb', label: 'max size (KB)', type: 'select', options: ['1', '100', '1000', '5000'] },
+      { key: 'loading', label: 'loading', type: 'switch' },
+      { key: 'disabled', label: 'disabled', type: 'switch' },
+    ],
+    tokens: [{ name: '--vhyx-color-border', desc: 'Drop area border' }, { name: '--vhyx-color-danger', desc: 'Error text' }],
+    contract: { type: 'input', intent: 'upload-file', safetyLevel: 'medium', contractVersion: '0.0.1' },
+  },
+  'bar-chart': {
+    id: 'bar-chart', name: 'BarChart', group: 'Display', description: 'One series of columns with a keyboard-reachable tooltip.',
+    defaultProps: { height: '180', empty: false },
+    controls: [
+      { key: 'height', label: 'height', type: 'select', options: ['120', '180', '260'] },
+      { key: 'empty', label: 'no data', type: 'switch' },
+    ],
+    tokens: [{ name: '--vhyx-color-chart', desc: 'Column colour' }],
+    contract: { type: 'display', intent: 'display-data', safetyLevel: 'low', contractVersion: '0.0.1' },
+  },
+  'sortable-list': {
+    id: 'sortable-list', name: 'SortableList', group: 'Display', description: 'Reorder rows by dragging a handle or with the arrow keys.',
+    defaultProps: { disabled: false },
+    controls: [{ key: 'disabled', label: 'disabled', type: 'switch' }],
+    tokens: [{ name: '--vhyx-color-surface', desc: 'Row background' }],
+    contract: { type: 'input', intent: 'reorder-items', safetyLevel: 'low', contractVersion: '0.0.1' },
   },
   table: {
     id: 'table', name: 'Table', group: 'Display', description: 'Accessible table with a columns + data shorthand.',
@@ -138,10 +207,12 @@ export const COMPONENT_DEFS: Record<string, ComponentDef> = {
       placeholder: 'Enter text…',
       error: false,
       disabled: false,
+      clearable: false,
       type: 'text',
     },
     controls: [
       { key: 'placeholder', label: 'placeholder', type: 'input' },
+      { key: 'clearable', label: 'clearable', type: 'switch' },
       { key: 'size', label: 'size', type: 'select', options: ['sm', 'md', 'lg'] },
       { key: 'type', label: 'type', type: 'select', options: ['text', 'email', 'password', 'search', 'number'] },
       { key: 'error', label: 'error', type: 'switch' },

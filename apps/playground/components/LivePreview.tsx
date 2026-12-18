@@ -33,6 +33,12 @@ import {
   AvatarGroup,
   Accordion,
   Table,
+  Calendar,
+  DatePicker,
+  DateRangePicker,
+  FileUpload,
+  BarChart,
+  SortableList,
   Skeleton,
 } from '@vhyxui/react';
 
@@ -67,6 +73,8 @@ function RenderInput(props: Record<string, unknown>): React.ReactElement {
       placeholder={String(props['placeholder'] ?? '')}
       error={Boolean(props['error'])}
       disabled={Boolean(props['disabled'])}
+      clearable={Boolean(props['clearable'])}
+      onClear={() => { setValue(''); }}
       value={value}
       onChange={(e) => { setValue(e.target.value); }}
       style={{ width: '18rem' }}
@@ -532,6 +540,112 @@ function RenderTable(props: Record<string, unknown>): React.ReactElement {
   );
 }
 
+function RenderCalendar(props: Record<string, unknown>): React.ReactElement {
+  const [date, setDate] = useState<Date | null>(null);
+  return (
+    <Calendar
+      value={date}
+      onChange={setDate}
+      weekStartsOn={Number(props['weekStartsOn'] ?? 0) as 0 | 1 | 6}
+      min={props['futureOnly'] ? new Date() : undefined}
+      isDateDisabled={props['weekdaysOnly'] ? (d) => d.getDay() === 0 || d.getDay() === 6 : undefined}
+    />
+  );
+}
+
+function RenderDatePicker(props: Record<string, unknown>): React.ReactElement {
+  const [date, setDate] = useState<Date | null>(null);
+  return (
+    <div style={{ width: '16rem' }}>
+      <DatePicker
+        label="Date"
+        value={date}
+        onChange={setDate}
+        size={(props['size'] as 'md') ?? 'md'}
+        error={Boolean(props['error'])}
+        disabled={Boolean(props['disabled'])}
+        clearable={Boolean(props['clearable'])}
+        min={props['futureOnly'] ? new Date() : undefined}
+        isDateDisabled={props['weekdaysOnly'] ? (d) => d.getDay() === 0 || d.getDay() === 6 : undefined}
+      />
+    </div>
+  );
+}
+
+function RenderDateRangePicker(props: Record<string, unknown>): React.ReactElement {
+  const [range, setRange] = useState<{ from: Date | null; to: Date | null }>({ from: null, to: null });
+  const day = (offset: number): Date => {
+    const t = new Date();
+    return new Date(t.getFullYear(), t.getMonth(), t.getDate() + offset);
+  };
+  return (
+    <div style={{ width: '24rem', maxWidth: '100%' }}>
+      <DateRangePicker
+        label="Stay"
+        value={range}
+        onChange={setRange}
+        size={(props['size'] as 'md') ?? 'md'}
+        error={Boolean(props['error'])}
+        disabled={Boolean(props['disabled'])}
+        clearable={Boolean(props['clearable'])}
+        closeOnComplete={Boolean(props['closeOnComplete'])}
+        min={props['futureOnly'] ? new Date() : undefined}
+        presets={props['presets'] ? [
+          { label: 'Next 7 days', range: () => ({ from: day(0), to: day(6) }) },
+          { label: 'Next 30 days', range: () => ({ from: day(0), to: day(29) }) },
+        ] : undefined}
+      />
+    </div>
+  );
+}
+
+function RenderFileUpload(props: Record<string, unknown>): React.ReactElement {
+  const [name, setName] = useState('nothing yet');
+  return (
+    <div style={{ width: '22rem', display: 'grid', gap: '0.5rem' }}>
+      <FileUpload
+        accept={String(props['accept'] ?? '')}
+        maxSize={Number(props['maxSizeKb'] ?? 100) * 1000}
+        hint="Try a wrong type or a big file"
+        loading={Boolean(props['loading'])}
+        disabled={Boolean(props['disabled'])}
+        onSelect={(f) => setName(f.name)}
+      />
+      <Text size="sm" tone="subtle">Last file: {name}</Text>
+    </div>
+  );
+}
+
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+function RenderBarChart(props: Record<string, unknown>): React.ReactElement {
+  const values = [12, 30, 18, 44, 0, 27, 9];
+  return (
+    <div style={{ width: '28rem', maxWidth: '100%' }}>
+      <BarChart
+        valueLabel="Views"
+        height={Number(props['height'] ?? 180)}
+        data={props['empty'] ? [] : DAYS.map((label, i) => ({ label, value: values[i]!, detail: [`${Math.round(values[i]! / 3)} unique`] }))}
+      />
+    </div>
+  );
+}
+
+function RenderSortableList(props: Record<string, unknown>): React.ReactElement {
+  const [items, setItems] = useState([{ id: 'docs', title: 'Documentation' }, { id: 'blog', title: 'Blog' }, { id: 'shop', title: 'Shop' }]);
+  return (
+    <div style={{ width: '20rem' }}>
+      <SortableList
+        items={items}
+        getKey={(i) => i.id}
+        getLabel={(i) => i.title}
+        onReorder={setItems}
+        disabled={Boolean(props['disabled'])}
+        renderItem={(i) => <span>{i.title}</span>}
+      />
+    </div>
+  );
+}
+
 const RENDERERS: Record<string, (props: Record<string, unknown>) => React.ReactElement> = {
   button: RenderButton,
   input: RenderInput,
@@ -560,6 +674,12 @@ const RENDERERS: Record<string, (props: Record<string, unknown>) => React.ReactE
   avatar: RenderAvatar,
   accordion: RenderAccordion,
   table: RenderTable,
+  calendar: RenderCalendar,
+  'date-picker': RenderDatePicker,
+  'date-range-picker': RenderDateRangePicker,
+  'file-upload': RenderFileUpload,
+  'bar-chart': RenderBarChart,
+  'sortable-list': RenderSortableList,
 };
 
 
