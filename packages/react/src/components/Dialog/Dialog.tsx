@@ -126,8 +126,12 @@ const DialogRoot = React.forwardRef<HTMLDivElement, DialogProps>(
 
     // Restore focus to trigger when dialog closes.
     // Must live in DialogRoot (always mounted) — DialogContent unmounts on close.
+    // Only after having been open: on first mount the trigger must not take focus.
+    const wasOpen = useRef(isOpen);
     useEffect(() => {
-      if (isOpen) return;
+      if (isOpen) wasOpen.current = true;
+      if (isOpen || !wasOpen.current) return;
+      wasOpen.current = false;
       const trigger = triggerRef.current;
       if (trigger && document.body.contains(trigger)) {
         trigger.focus();
