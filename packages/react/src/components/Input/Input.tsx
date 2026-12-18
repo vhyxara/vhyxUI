@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import type { ComponentContract } from '@vhyxui/core';
 import { inputContract } from '@vhyxui/core';
 import { withAgentContract } from '@vhyxseal/react';
@@ -69,7 +69,11 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
       id,
       type,
       value,
+      defaultValue,
       onChange,
+      onKeyDown,
+      disabled,
+      readOnly,
       'aria-label': ariaLabel,
       'aria-describedby': ariaDescribedBy,
       ...rest
@@ -89,12 +93,41 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
     const isSearch = type === 'search';
     const effectiveType = isPassword ? (showPassword ? 'text' : 'password') : type;
 
-    const hasValue = value !== undefined ? String(value).length > 0 : false;
-    const showClearButton = clearable || (isSearch && hasValue);
+    const innerRef = useRef<HTMLInputElement | null>(null);
+    const setRefs = useCallback(
+      (node: HTMLInputElement | null) => {
+        innerRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
+
+    // An uncontrolled input keeps its text in the DOM, so remember whether it has any.
+    const [typed, setTyped] = useState(defaultValue !== undefined && String(defaultValue).length > 0);
+    const hasValue = value !== undefined ? String(value).length > 0 : typed;
+    const inactive = Boolean(disabled || readOnly);
+    const showClearButton = (clearable || isSearch) && hasValue && !inactive;
+
+    const handleChange = useCallback(
+      (event: React.ChangeEvent<HTMLInputElement>) => {
+        setTyped(event.target.value.length > 0);
+        onChange?.(event);
+      },
+      [onChange],
+    );
 
     const handleClear = useCallback(() => {
+      const node = innerRef.current;
+      if (node && value === undefined) {
+        // Uncontrolled: empty the field the way typing would, so onChange and forms see it.
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+        setter?.call(node, '');
+        node.dispatchEvent(new Event('input', { bubbles: true }));
+      }
       onClear?.();
-    }, [onClear]);
+      node?.focus();
+    }, [onClear, value]);
 
     const hasIcon = !!icon;
     const hasPrefix = !!prefix;
@@ -121,6 +154,12 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
         data-error={error ? true : undefined}
         data-has-icon={hasIcon ? true : undefined}
         data-icon-position={hasIcon ? iconPosition : undefined}
+        onMouseDown={(event) => {
+          // Icons, prefix and padding belong to the field: clicking them focuses it.
+          if (event.target === innerRef.current || (event.target as HTMLElement).closest('button')) return;
+          event.preventDefault();
+          innerRef.current?.focus();
+        }}
       >
         {hasPrefix && (
           <span className={styles['prefix']} aria-hidden="true">
@@ -134,11 +173,21 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         <input
-          ref={ref}
+          ref={setRefs}
           id={inputId}
           type={effectiveType}
           value={value}
-          onChange={onChange}
+          defaultValue={defaultValue}
+          disabled={disabled}
+          readOnly={readOnly}
+          onChange={handleChange}
+          onKeyDown={(event) => {
+            onKeyDown?.(event);
+            if (event.key === 'Escape' && showClearButton && !event.defaultPrevented) {
+              event.preventDefault();
+              handleClear();
+            }
+          }}
           aria-invalid={error ? true : undefined}
           aria-label={ariaLabel}
           aria-describedby={ariaDescribedBy}
@@ -159,7 +208,7 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
             className={styles['clear-button']}
             onClick={handleClear}
             aria-label="Clear"
-            tabIndex={0}
+
           >
             <ClearIcon />
           </button>
@@ -171,7 +220,7 @@ const InputBase = React.forwardRef<HTMLInputElement, InputProps>(
             className={styles['toggle-button']}
             onClick={togglePassword}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            tabIndex={0}
+            disabled={disabled}
           >
             <PasswordToggleIcon crossed={showPassword} />
           </button>

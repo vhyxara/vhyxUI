@@ -39,8 +39,8 @@ const PROPS: PropDef[] = [
   { name: 'iconPosition', type: "'left' | 'right'", default: "'left'", description: 'Side the icon appears on.' },
   { name: 'prefix', type: 'React.ReactNode', description: 'Content rendered before the input (inside the wrapper).' },
   { name: 'suffix', type: 'React.ReactNode', description: 'Content rendered after the input (inside the wrapper).' },
-  { name: 'clearable', type: 'boolean', default: 'false', description: 'Shows a clear button when the input has a value.' },
-  { name: 'onClear', type: '() => void', description: 'Called when the clear button is clicked.' },
+  { name: 'clearable', type: 'boolean', default: 'false', description: 'Shows a clear button while the input has text. Works controlled and uncontrolled, and is hidden when disabled or read-only.' },
+  { name: 'onClear', type: '() => void', description: 'Called when the clear button is pressed or Escape clears the field. An uncontrolled input is emptied for you (onChange fires); a controlled one must reset its value here.' },
   { name: 'error', type: 'boolean', default: 'false', description: 'Applies error styling and sets aria-invalid.' },
   { name: 'contract', type: 'Partial<ComponentContract>', description: 'VhyxSeal contract override.' },
   { name: 'className', type: 'string', description: 'Additional CSS classes appended to the input wrapper.' },
@@ -51,7 +51,7 @@ const PROPS: PropDef[] = [
 const KEYBOARD: KeyboardRow[] = [
   { keys: ['Tab'],        action: 'Move focus into / out of the input.' },
   { keys: ['Shift + Tab'], action: 'Move focus to the previous focusable element.' },
-  { keys: ['Escape'],     action: 'When clearable and focused, clears the value.' },
+  { keys: ['Escape'],     action: 'When clearable and the field has text, clears it.' },
 ];
 
 // ─── Page ──────────────────────────────────────────────────────────────────
@@ -166,7 +166,8 @@ export default function InputPage(): React.ReactElement {
           <ul className="docs-a11y-list">
             <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> <code>aria-invalid</code> set automatically when <code>error=true</code>.</li>
             <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> Password toggle button has <code>aria-label</code> that updates with state ("Show password" / "Hide password").</li>
-            <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> Clear button has <code>aria-label="Clear"</code>.</li>
+            <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> Clear button has <code>aria-label="Clear"</code>, appears only while there is text, and returns focus to the field.</li>
+            <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> Clicking an icon, prefix or the padding focuses the field.</li>
             <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> Icons are <code>aria-hidden</code> — decorative only.</li>
             <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> Use with <code>Field</code> to automatically connect label, hint, and error via <code>aria-describedby</code>.</li>
             <li className="docs-a11y-item"><CheckIcon className="docs-a11y-icon" /> Focus ring via <code>:focus-visible</code> — visible on keyboard, hidden on mouse click.</li>

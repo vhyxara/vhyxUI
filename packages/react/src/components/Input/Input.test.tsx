@@ -113,15 +113,61 @@ describe('Input — search type', () => {
 // ─── 7. clearable prop ────────────────────────────────────────────────────────
 
 describe('Input — clearable', () => {
-  it('renders a clear button when clearable=true', () => {
-    render(<Input clearable aria-label="Name" />);
+  it('renders a clear button when clearable=true and there is a value', () => {
+    render(<Input clearable defaultValue="Ada" aria-label="Name" />);
     expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+  });
+
+  it('hides the clear button while the field is empty, disabled or read-only', () => {
+    const { rerender } = render(<Input clearable aria-label="Name" />);
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+    rerender(<Input clearable disabled defaultValue="Ada" aria-label="Name" />);
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+    rerender(<Input clearable readOnly defaultValue="Ada" aria-label="Name" />);
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+  });
+
+  it('empties an uncontrolled field, fires onChange, and keeps focus on the field', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Input clearable defaultValue="Ada" onChange={onChange} aria-label="Name" />);
+    await user.click(screen.getByRole('button', { name: 'Clear' }));
+    const field = screen.getByLabelText('Name') as HTMLInputElement;
+    expect(field.value).toBe('');
+    expect(onChange).toHaveBeenCalled();
+    expect(document.activeElement).toBe(field);
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+  });
+
+  it('clears with Escape while the field is clearable and has text', async () => {
+    const user = userEvent.setup();
+    const onClear = vi.fn();
+    render(<Input clearable defaultValue="Ada" onClear={onClear} aria-label="Name" />);
+    await user.click(screen.getByLabelText('Name'));
+    await user.keyboard('{Escape}');
+    expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('');
+    expect(onClear).toHaveBeenCalledOnce();
+  });
+
+  it('shows the clear button for an uncontrolled search field once text is typed', async () => {
+    const user = userEvent.setup();
+    render(<Input type="search" aria-label="Find" />);
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+    await user.type(screen.getByLabelText('Find'), 'x');
+    expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+  });
+
+  it('focuses the field when its icon is clicked', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Input icon={<span data-testid="ic" />} aria-label="Find" />);
+    await user.click(container.querySelector('[data-testid="ic"]')!);
+    expect(document.activeElement).toBe(screen.getByLabelText('Find'));
   });
 
   it('calls onClear when the clear button is clicked', async () => {
     const user = userEvent.setup();
     const onClear = vi.fn();
-    render(<Input clearable onClear={onClear} aria-label="Name" />);
+    render(<Input clearable defaultValue="Ada" onClear={onClear} aria-label="Name" />);
     await user.click(screen.getByRole('button', { name: 'Clear' }));
     expect(onClear).toHaveBeenCalledOnce();
   });
@@ -201,7 +247,7 @@ describe('Input — accessibility (axe)', () => {
   });
 
   it('clearable input has no axe violations', async () => {
-    const { container } = render(<Input clearable aria-label="Search" />);
+    const { container } = render(<Input clearable defaultValue="x" aria-label="Search" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
