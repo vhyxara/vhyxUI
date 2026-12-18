@@ -1,6 +1,6 @@
 {
   "name": "@vhyxui/core",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": false,
   "description": "VhyxUI core — shared types, contracts, slot, and error infrastructure",
   "keywords": [
